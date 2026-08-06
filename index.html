@@ -10,9 +10,12 @@
 </head>
 <body>
 
+<!-- Fundo animado com orbs -->
+<div id="orbsBackground"></div>
+
 <div class="login-wrap">
-  <div class="glass login-card">
-    <div class="login-logo">GG</div>
+  <div class="glass login-card" id="loginCard">
+    <div class="login-logo" id="loginLogo">GG</div>
     <h1 class="login-title">BASE <span class="gradient-text">GG</span></h1>
     <p class="login-sub">Painel central da GG Tech — acesso restrito</p>
 
@@ -41,6 +44,25 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js"></script>
 <script>
+  // Criar orbs animados de fundo
+  function criarOrbs() {
+    const bg = document.getElementById("orbsBackground");
+    const cores = ["var(--green)", "var(--blue)", "var(--purple)"];
+    for (let i = 0; i < 5; i++) {
+      const orb = document.createElement("div");
+      orb.className = "login-orb";
+      orb.style.width = Math.random() * 400 + 200 + "px";
+      orb.style.height = orb.style.width;
+      orb.style.left = Math.random() * 100 + "%";
+      orb.style.top = Math.random() * 100 + "%";
+      orb.style.background = `radial-gradient(circle, ${cores[i % cores.length]}, transparent)`;
+      orb.style.animationDelay = i * 2 + "s";
+      orb.style.animationDuration = (Math.random() * 10 + 15) + "s";
+      bg.appendChild(orb);
+    }
+  }
+  criarOrbs();
+
   // Se já estiver logado, vai direto pro app
   auth.onAuthStateChanged((user) => {
     if (user) window.location.href = "app.html";
@@ -49,6 +71,7 @@
   const form = document.getElementById("loginForm");
   const errBox = document.getElementById("loginError");
   const btn = document.getElementById("loginBtn");
+  const loginCard = document.getElementById("loginCard");
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -60,8 +83,16 @@
     const password = document.getElementById("password").value;
 
     try {
+      // Animação de sucesso
+      loginCard.classList.add("login-success");
+      
       await auth.signInWithEmailAndPassword(email, password);
-      window.location.href = "app.html";
+      
+      // Transição suave pro app
+      setTimeout(() => {
+        window.location.href = "app.html";
+      }, 400);
+      
     } catch (err) {
       let msg = "Não foi possível entrar. Verifique suas credenciais.";
       if (err.code === "auth/user-not-found" || err.code === "auth/wrong-password" || err.code === "auth/invalid-credential") {

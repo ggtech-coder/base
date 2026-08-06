@@ -372,6 +372,10 @@ const CobrancasModule = (() => {
         }
       }
       APP_DATA.cobrancas = await fsGetAll(COLLECTION, "vencimento", "asc");
+      if (window.FinanceiroModule) {
+        APP_DATA.transacoes = await fsGetAll("transacoes", "data", "desc");
+        FinanceiroModule.render();
+      }
       render();
       if (window.DashboardModule) DashboardModule.render();
       showToast(c.recorrente ? "Cobrança paga — próxima mensalidade gerada e lançada no Financeiro." : "Cobrança marcada como paga e lançada no Financeiro.");

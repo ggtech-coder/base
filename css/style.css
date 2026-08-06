@@ -441,3 +441,273 @@ table.data-table tr:hover td { background: rgba(255,255,255,0.02); }
   .kpi-grid { grid-template-columns: 1fr 1fr; }
   .two-col { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   ANIMAÇÕES LOGIN & INTERATIVIDADE
+   ============================================================ */
+
+/* Fundo com orbs animados */
+#orbsBackground {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--bg-dark);
+  overflow: hidden; z-index: -1;
+  pointer-events: none;
+}
+
+.login-orb {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, var(--green), transparent);
+  filter: blur(40px);
+  opacity: 0.1;
+  animation: float 20s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(100px, 50px) scale(1.3); }
+}
+
+/* Animação da logo no login */
+#loginLogo {
+  animation: logoPulse 2s ease-in-out infinite !important;
+  text-shadow: 0 0 20px rgba(57,255,176,0.5);
+}
+
+@keyframes logoPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.9; }
+}
+
+/* Animação do card de login */
+#loginCard {
+  animation: cardSlideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cardSlideIn {
+  0% { 
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  100% { 
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Input com glow ao focar */
+.input {
+  transition: all 0.3s ease;
+}
+
+.input:focus {
+  box-shadow: 0 0 20px rgba(57,255,176,0.3) !important;
+  transform: scale(1.02);
+}
+
+/* Botão com efeito ripple */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.btn:active::before {
+  animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+  0% { width: 0; height: 0; }
+  100% { width: 300px; height: 300px; }
+}
+
+/* Hover effects nos botões */
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(57,255,176,0.3);
+}
+
+/* Loading animation no botão login */
+.btn[disabled] {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.btn[disabled]::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: dotBounce 1.4s infinite;
+}
+
+@keyframes dotBounce {
+  0%, 80%, 100% { opacity: 0.3; }
+  40% { opacity: 1; }
+}
+
+/* Animação ao mostrar/esconder erro */
+.login-error {
+  animation: slideDownError 0.3s ease-out;
+  display: none !important;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255,93,122,0.15);
+  color: var(--red);
+  border: 1px solid rgba(255,93,122,0.3);
+  margin-bottom: 12px;
+}
+
+@keyframes slideDownError {
+  0% { 
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Efeito de sucesso (verde) ao logar */
+.login-success {
+  animation: successGlow 0.6s ease-out;
+}
+
+@keyframes successGlow {
+  0% { 
+    box-shadow: 0 0 0 0 rgba(57,255,176,0.7);
+  }
+  70% { 
+    box-shadow: 0 0 0 30px rgba(57,255,176,0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(57,255,176,0);
+  }
+}
+
+/* Animações gerais de interatividade */
+.glass {
+  transition: all 0.3s ease;
+}
+
+.glass:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(57,255,176,0.1);
+}
+
+.icon-btn {
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1) rotate(5deg);
+  color: var(--green);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* Transição suave ao aparecer modals */
+.modal-overlay {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.modal {
+  animation: modalBounce 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalBounce {
+  0% { 
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  100% { 
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Toast notifications com slide */
+.toast {
+  animation: toastSlide 0.3s ease-out;
+}
+
+@keyframes toastSlide {
+  0% { 
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  100% { 
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Pulse para badges de alerta */
+.badge-red {
+  animation: alertPulse 2s ease-in-out infinite;
+}
+
+@keyframes alertPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Efeito de carregamento nas linhas da tabela */
+.data-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(57,255,176,0.08);
+  transform: scale(1.01);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animação de entrada para elementos */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Efeito de expansão ao focar em inputs */
+input:focus, select:focus, textarea:focus {
+  background: rgba(57,255,176,0.05) !important;
+}
+
