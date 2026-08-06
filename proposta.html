@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta comercial — GG Tech</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f4f5f7; color: #1a1d29; min-height: 100vh;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
+  .brand .mark {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, #39ffb0, #a06bff);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: #04120c; font-size: 15px;
+  }
+  .brand .name { font-weight: 800; font-size: 16px; }
+  .brand .tag { font-size: 11px; color: #6b7386; }
+  .doc { background: #fff; border-radius: 18px; padding: 40px; box-shadow: 0 20px 50px -20px rgba(0,0,0,0.15); }
+  .doc h1 { font-size: 22px; margin: 0 0 4px; }
+  .doc .sub { color: #6b7386; font-size: 13.5px; margin: 0 0 28px; }
+  .row { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #eef0f3; }
+  .row:last-child { border-bottom: none; }
+  .row .desc { font-size: 14px; }
+  .row .val { font-weight: 700; font-size: 14px; }
+  .total-row { display: flex; justify-content: space-between; padding: 18px 0 0; margin-top: 8px; border-top: 2px solid #1a1d29; }
+  .total-row .label { font-weight: 700; font-size: 15px; }
+  .total-row .val { font-weight: 800; font-size: 20px; }
+  .meta { display: flex; gap: 24px; margin: 24px 0; flex-wrap: wrap; }
+  .meta div { font-size: 12.5px; color: #6b7386; }
+  .meta b { color: #1a1d29; display: block; font-size: 13.5px; margin-top: 2px; }
+  .cond { background: #f8f9fb; border-radius: 12px; padding: 16px 18px; font-size: 13px; color: #444; margin-top: 24px; line-height: 1.6; white-space: pre-wrap; }
+  .actions { display: flex; gap: 10px; margin-top: 28px; }
+  .btn {
+    padding: 12px 22px; border-radius: 10px; border: none; font-weight: 700; font-size: 13.5px; cursor: pointer;
+  }
+  .btn-primary { background: linear-gradient(120deg, #1fae7c, #39ffb0); color: #04120c; }
+  .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-ghost { background: #eef0f3; color: #1a1d29; }
+  .status-badge { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; }
+  .loading, .error { text-align: center; padding: 80px 20px; color: #6b7386; }
+  .certificate { background: #f0fdf7; border: 1px solid #bdf0d6; border-radius: 14px; padding: 20px; margin-top: 22px; }
+  .certificate .crow { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; }
+  .certificate .crow b { color: #047857; }
+  .assinatura-area { margin-top: 32px; padding-top: 28px; border-top: 1px solid #eef0f3; }
+  .field { margin: 16px 0; }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: #6b7386; text-transform: uppercase; letter-spacing: .4px; margin-bottom: 6px; }
+  .field input[type="text"] {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #dfe2e8; font-size: 14px; font-family: inherit;
+  }
+  .checkbox-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; margin: 18px 0; line-height: 1.5; }
+  .checkbox-row input { margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; }
+  canvas#sigPad {
+    width: 100%; height: 160px; border: 2px dashed #d3d7de; border-radius: 12px; touch-action: none; background: #fff; cursor: crosshair;
+  }
+  .sig-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+  .sig-hint { font-size: 11.5px; color: #6b7386; }
+  .legal-note { font-size: 11px; color: #9aa2b1; margin-top: 24px; line-height: 1.6; }
+  .recusar-link { display: block; text-align: center; margin-top: 14px; font-size: 12.5px; color: #9aa2b1; cursor: pointer; text-decoration: underline; }
+  @media print {
+    body { background: #fff; }
+    .actions, .brand, .assinatura-area, .recusar-link { display: none; }
+    .doc { box-shadow: none; padding: 0; }
+    .wrap { padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand">
+    <div class="mark">GG</div>
+    <div>
+      <div class="name">GG Tech</div>
+      <div class="tag">Desenvolvimento web · SaaS · Automação</div>
+    </div>
+  </div>
+
+  <div id="content"><div class="loading">Carregando proposta...</div></div>
+
+  <div class="actions" id="actionsBar" style="display:none">
+    <button class="btn btn-ghost" onclick="window.print()">Imprimir / Salvar como PDF</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script>
+  function formatBRL(v) {
+    return (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  }
+  function escapeHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function onlyDigits(s) { return (s || "").replace(/\D/g, ""); }
+  function formatCpfMasked(cpf) {
+    const d = onlyDigits(cpf);
+    if (d.length !== 11) return "—";
+    return `${d.slice(0,3)}.***.**${d.slice(8,9)}-${d.slice(9,11)}`;
+  }
+  async function sha256Hex(texto) {
+    const enc = new TextEncoder().encode(texto || "");
+    const buf = await crypto.subtle.digest("SHA-256", enc);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const id = (params.get("id") || "").trim();
+  const content = document.getElementById("content");
+
+  const statusLabels = {
+    rascunho: ["Rascunho", "#e5e7eb", "#374151"],
+    enviada: ["Aguardando resposta", "#dbeafe", "#1d4ed8"],
+    aceita: ["Aceita e assinada", "#d1fae5", "#047857"],
+    recusada: ["Recusada", "#fee2e2", "#b91c1c"],
+  };
+
+  function verificacaoUrl(assinaturaId) {
+    const base = window.location.href.replace(/proposta\.html.*$/, "");
+    return `${base}verificar.html?id=${encodeURIComponent(assinaturaId)}`;
+  }
+
+  // Texto canônico da proposta — usado só para gerar o hash da assinatura
+  // (não aparece na tela; a tela mostra os itens formatados normalmente).
+  function textoCanonico(p, total) {
+    const itens = (p.itens || []).map(it => `- ${it.descricao}: ${formatBRL(it.valor)}`).join("\n");
+    return `PROPOSTA COMERCIAL — GG TECH\nCliente: ${p.clienteNome}\n\nItens:\n${itens}\n\nTotal: ${formatBRL(total)}\n\nCondições:\n${p.condicoes || "—"}`;
+  }
+
+  function docHeader(p, itens, total) {
+    const [label, bg, color] = statusLabels[p.status] || statusLabels.rascunho;
+    let dataCriacao = "", dataValidade = "";
+    if (p.criadoEm && p.criadoEm.toDate) {
+      const d = p.criadoEm.toDate();
+      dataCriacao = d.toLocaleDateString("pt-BR");
+      const v = new Date(d);
+      v.setDate(v.getDate() + (p.validadeDias || 7));
+      dataValidade = v.toLocaleDateString("pt-BR");
+    }
+    return `
+      <span class="status-badge" style="background:${bg};color:${color}">${label}</span>
+      <h1 style="margin-top:14px">Proposta comercial</h1>
+      <p class="sub">Para ${escapeHtml(p.clienteNome)}</p>
+      <div class="meta">
+        ${dataCriacao ? `<div>Emitida em<b>${dataCriacao}</b></div>` : ""}
+        ${dataValidade ? `<div>Válida até<b>${dataValidade}</b></div>` : ""}
+      </div>
+      ${itens.map(it => `
+        <div class="row">
+          <div class="desc">${escapeHtml(it.descricao)}</div>
+          <div class="val">${formatBRL(it.valor)}</div>
+        </div>`).join("")}
+      <div class="total-row">
+        <div class="label">Total</div>
+        <div class="val">${formatBRL(total)}</div>
+      </div>
+      ${p.condicoes ? `<div class="cond">${escapeHtml(p.condicoes)}</div>` : ""}`;
+  }
+
+  function renderJaAssinada(p, itens, total, assinatura) {
+    content.innerHTML = `
+      <div class="doc">
+        ${docHeader(p, itens, total)}
+        <div class="certificate">
+          <div class="crow"><span>Aceita por</span><b>${escapeHtml(assinatura?.nomeAssinante || p.assinanteNome || "—")}</b></div>
+          <div class="crow"><span>CPF</span><b>${escapeHtml(formatCpfMasked(assinatura?.cpf))}</b></div>
+          <div class="crow"><span>Data/hora</span><b>${assinatura?.timestamp?.toDate ? assinatura.timestamp.toDate().toLocaleString("pt-BR") : "—"}</b></div>
+          <div class="crow"><span>Hash do documento</span><b style="font-family:monospace">${(assinatura?.hashDocumento || "").slice(0, 16)}…</b></div>
+        </div>
+        <p style="font-size:12.5px;color:#6b7386;margin-top:16px">
+          ${p.assinaturaId ? `<a href="${verificacaoUrl(p.assinaturaId)}" target="_blank" rel="noopener noreferrer" style="color:#1fae7c;font-weight:700">Ver comprovante completo de autenticidade ↗</a>` : ""}
+        </p>
+      </div>`;
+    document.getElementById("actionsBar").style.display = "flex";
+  }
+
+  function renderComAssinatura(p, itens, total) {
+    content.innerHTML = `
+      <div class="doc">
+        ${docHeader(p, itens, total)}
+
+        <div class="assinatura-area">
+          <h1 style="font-size:17px;margin-bottom:4px">Aceitar e assinar esta proposta</h1>
+          <p class="sub" style="margin-bottom:16px">Preencha seus dados e assine no quadro abaixo para confirmar o aceite.</p>
+
+          <form id="sigForm">
+            <div class="field">
+              <label>Nome completo</label>
+              <input type="text" id="fNome" required placeholder="Seu nome completo, como no documento">
+            </div>
+            <div class="field">
+              <label>CPF</label>
+              <input type="text" id="fCpf" required placeholder="000.000.000-00" maxlength="14">
+            </div>
+
+            <label style="display:block;font-size:12px;font-weight:700;color:#6b7386;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Assine no quadro abaixo (use o dedo ou o mouse)</label>
+            <canvas id="sigPad" width="640" height="160"></canvas>
+            <div class="sig-actions">
+              <span class="sig-hint" id="sigHint">Ainda não assinado</span>
+              <button type="button" class="btn btn-ghost" id="btnLimparAssinatura" style="padding:6px 14px;font-size:12px">Limpar</button>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="fConcordo" required>
+              <span>Li e concordo com os itens e condições desta proposta. Declaro que esta assinatura eletrônica tem a mesma validade de uma assinatura manuscrita entre as partes, nos termos da Lei nº 14.063/2020 e do art. 10, §2º da MP 2.200-2/2001.</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary" id="btnAssinar" style="width:100%">Aceitar e assinar proposta</button>
+          </form>
+
+          <p class="legal-note">
+            Ao clicar em "Aceitar e assinar proposta" serão registrados: seu nome, CPF, data/hora, endereço IP,
+            navegador utilizado e um hash criptográfico (SHA-256) do conteúdo desta proposta — criando uma
+            trilha de auditoria que vincula esta assinatura a esta proposta específica. Este é um modelo de
+            <b>assinatura eletrônica simples</b> (não é uma assinatura digital com certificado ICP-Brasil),
+            válida entre as partes por consentimento mútuo conforme a legislação brasileira.
+          </p>
+        </div>
+      </div>`;
+    document.getElementById("actionsBar").style.display = "flex";
+
+    const canvas = document.getElementById("sigPad");
+    const ctx = canvas.getContext("2d");
+    ctx.strokeStyle = "#1a1d29";
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = "round";
+    let desenhando = false;
+    let temTraco = false;
+    let ultimo = null;
+
+    function pos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+    }
+    function iniciar(e) { e.preventDefault(); desenhando = true; ultimo = pos(e); }
+    function desenhar(e) {
+      if (!desenhando) return;
+      e.preventDefault();
+      const p2 = pos(e);
+      ctx.beginPath(); ctx.moveTo(ultimo.x, ultimo.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      ultimo = p2; temTraco = true;
+      document.getElementById("sigHint").textContent = "Assinatura capturada ✓";
+    }
+    function parar() { desenhando = false; }
+
+    canvas.addEventListener("mousedown", iniciar);
+    canvas.addEventListener("mousemove", desenhar);
+    window.addEventListener("mouseup", parar);
+    canvas.addEventListener("touchstart", iniciar, { passive: false });
+    canvas.addEventListener("touchmove", desenhar, { passive: false });
+    canvas.addEventListener("touchend", parar);
+
+    document.getElementById("btnLimparAssinatura").addEventListener("click", () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      temTraco = false;
+      document.getElementById("sigHint").textContent = "Ainda não assinado";
+    });
+
+    document.getElementById("fCpf").addEventListener("input", (e) => {
+      let d = onlyDigits(e.target.value).slice(0, 11);
+      let out = d;
+      if (d.length > 9) out = `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6,9)}-${d.slice(9)}`;
+      else if (d.length > 6) out = `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6)}`;
+      else if (d.length > 3) out = `${d.slice(0,3)}.${d.slice(3)}`;
+      e.target.value = out;
+    });
+
+    document.getElementById("sigForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("fNome").value.trim();
+      const cpf = onlyDigits(document.getElementById("fCpf").value);
+      if (cpf.length !== 11) { alert("Digite um CPF válido (11 dígitos)."); return; }
+      if (!temTraco) { alert("Assine no quadro antes de continuar."); return; }
+
+      const btn = document.getElementById("btnAssinar");
+      btn.disabled = true;
+      btn.textContent = "Registrando assinatura...";
+
+      try {
+        const hashDocumento = await sha256Hex(textoCanonico(p, total));
+        let ip = "";
+        try {
+          const r = await fetch("https://api.ipify.org?format=json");
+          const j = await r.json();
+          ip = j.ip || "";
+        } catch (_) { /* best-effort — segue sem IP se bloqueado */ }
+
+        const assinaturaRef = await db.collection("assinaturas").add({
+          propostaId: id,
+          nomeAssinante: nome,
+          cpf,
+          hashDocumento,
+          ip,
+          userAgent: navigator.userAgent,
+          assinaturaImg: canvas.toDataURL("image/png"),
+          declaracao: "Li e concordo com os itens e condições desta proposta.",
+          timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+        });
+
+        await db.collection("propostas").doc(id).update({
+          status: "aceita",
+          assinadoEm: firebase.firestore.FieldValue.serverTimestamp(),
+          assinaturaId: assinaturaRef.id,
+          dataAssinatura: new Date().toISOString().slice(0, 10),
+          assinanteNome: nome,
+        });
+
+        renderJaAssinada(
+          { ...p, status: "aceita", assinaturaId: assinaturaRef.id, assinanteNome: nome },
+          itens, total,
+          { nomeAssinante: nome, cpf, timestamp: { toDate: () => new Date() }, hashDocumento }
+        );
+      } catch (err) {
+        console.error(err);
+        let msg = "Não foi possível registrar a assinatura. Tente novamente em instantes.";
+        if (err && err.code === "permission-denied") {
+          msg = "As regras de segurança do Firestore ainda não liberam a assinatura pública. Peça para quem administra o sistema publicar o arquivo firestore.rules deste projeto e tentar de novo.";
+        }
+        alert(msg);
+        btn.disabled = false;
+        btn.textContent = "Aceitar e assinar proposta";
+      }
+    });
+  }
+
+  function renderSemAssinatura(p, itens, total) {
+    // Proposta recusada, ou situação em que não faz sentido oferecer assinatura
+    content.innerHTML = `<div class="doc">${docHeader(p, itens, total)}</div>`;
+    document.getElementById("actionsBar").style.display = "flex";
+  }
+
+  async function load() {
+    if (!id) {
+      content.innerHTML = `<div class="error">Link inválido — nenhuma proposta informada.</div>`;
+      return;
+    }
+    try {
+      const doc = await db.collection("propostas").doc(id).get();
+      if (!doc.exists) {
+        content.innerHTML = `<div class="error">Proposta não encontrada. Pode ter sido removida.</div>`;
+        return;
+      }
+      const p = { id: doc.id, ...doc.data() };
+      const itens = p.itens || [];
+      const total = itens.reduce((s, it) => s + Number(it.valor || 0), 0);
+
+      if (p.assinaturaId) {
+        const aDoc = await db.collection("assinaturas").doc(p.assinaturaId).get();
+        renderJaAssinada(p, itens, total, aDoc.exists ? aDoc.data() : null);
+      } else if (p.status === "recusada") {
+        renderSemAssinatura(p, itens, total);
+      } else {
+        renderComAssinatura(p, itens, total);
+      }
+    } catch (err) {
+      console.error(err);
+      let msg = "Não foi possível carregar a proposta. Tente novamente em instantes.";
+      if (err && err.code === "permission-denied") {
+        msg = "Este link não pode ser acessado porque as regras de segurança do Firestore ainda não liberam a leitura pública da proposta. Peça para quem administra o sistema publicar o arquivo <code>firestore.rules</code> (Firestore Database → Regras → colar → Publicar) e tentar de novo.";
+      } else if (err && (err.code === "unavailable" || String(err.message || "").includes("network"))) {
+        msg = "Não foi possível conectar ao servidor. Verifique sua internet e tente novamente em instantes.";
+      }
+      content.innerHTML = `<div class="error">${msg}</div>`;
+    }
+  }
+
+  load();
+</script>
+</body>
+</html>

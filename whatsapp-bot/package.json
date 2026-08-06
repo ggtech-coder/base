@@ -1,0 +1,17 @@
+{
+  "name": "ggtech-crm-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "Robo que envia lembrete de WhatsApp automatico para cobrancas atrasadas do GG TECH CRM",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.9",
+    "firebase-admin": "^12.6.0",
+    "node-cron": "^3.0.3",
+    "pino": "^9.4.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

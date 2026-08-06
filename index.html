@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BASE GG — Login</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="glass login-card">
+    <div class="login-logo">GG</div>
+    <h1 class="login-title">BASE <span class="gradient-text">GG</span></h1>
+    <p class="login-sub">Painel central da GG Tech — acesso restrito</p>
+
+    <div class="login-error" id="loginError"></div>
+
+    <form id="loginForm">
+      <div class="field" style="text-align:left">
+        <label class="field-label">E-mail</label>
+        <input type="email" class="input" id="email" placeholder="voce@ggtech.com.br" required autocomplete="username">
+      </div>
+      <div class="field" style="text-align:left">
+        <label class="field-label">Senha</label>
+        <input type="password" class="input" id="password" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:13px;" id="loginBtn">
+        Entrar
+      </button>
+    </form>
+
+    <p class="login-foot">BASE GG · Sistema interno GG Tech</p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script>
+  // Se já estiver logado, vai direto pro app
+  auth.onAuthStateChanged((user) => {
+    if (user) window.location.href = "app.html";
+  });
+
+  const form = document.getElementById("loginForm");
+  const errBox = document.getElementById("loginError");
+  const btn = document.getElementById("loginBtn");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errBox.style.display = "none";
+    btn.disabled = true;
+    btn.textContent = "Entrando...";
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    try {
+      await auth.signInWithEmailAndPassword(email, password);
+      window.location.href = "app.html";
+    } catch (err) {
+      let msg = "Não foi possível entrar. Verifique suas credenciais.";
+      if (err.code === "auth/user-not-found" || err.code === "auth/wrong-password" || err.code === "auth/invalid-credential") {
+        msg = "E-mail ou senha incorretos.";
+      } else if (err.code === "auth/too-many-requests") {
+        msg = "Muitas tentativas. Aguarde alguns minutos.";
+      } else if (err.code === "auth/invalid-email") {
+        msg = "E-mail inválido.";
+      }
+      errBox.textContent = msg;
+      errBox.style.display = "block";
+      btn.disabled = false;
+      btn.textContent = "Entrar";
+    }
+  });
+</script>
+</body>
+</html>

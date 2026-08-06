@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verificar autenticidade — GG Tech</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f4f5f7; color: #1a1d29; min-height: 100vh;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 40px 24px 80px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
+  .brand .mark {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, #39ffb0, #a06bff);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: #04120c; font-size: 15px;
+  }
+  .brand .name { font-weight: 800; font-size: 16px; }
+  .brand .tag { font-size: 11px; color: #6b7386; }
+  .doc { background: #fff; border-radius: 18px; padding: 40px; box-shadow: 0 20px 50px -20px rgba(0,0,0,0.15); }
+  .ok-badge { display: flex; align-items: center; gap: 10px; background: #d1fae5; color: #047857; padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; margin-bottom: 24px; }
+  .row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #eef0f3; font-size: 13.5px; gap: 16px; }
+  .row:last-child { border-bottom: none; }
+  .row span:first-child { color: #6b7386; }
+  .row b { text-align: right; word-break: break-all; }
+  .sig-img { margin-top: 18px; border: 1px solid #eef0f3; border-radius: 12px; padding: 10px; background: #fafafa; }
+  .sig-img img { max-width: 100%; display: block; }
+  .loading, .error { text-align: center; padding: 80px 20px; color: #6b7386; }
+  .legal-note { font-size: 11px; color: #9aa2b1; margin-top: 24px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand">
+    <div class="mark">GG</div>
+    <div>
+      <div class="name">GG Tech</div>
+      <div class="tag">Verificação de assinatura eletrônica</div>
+    </div>
+  </div>
+
+  <div id="content"><div class="loading">Verificando...</div></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script>
+  function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function onlyDigits(s) { return (s || "").replace(/\D/g, ""); }
+  function formatCpfMasked(cpf) {
+    const d = onlyDigits(cpf);
+    if (d.length !== 11) return "—";
+    return `${d.slice(0,3)}.***.**${d.slice(8,9)}-${d.slice(9,11)}`;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const id = (params.get("id") || "").trim();
+  const content = document.getElementById("content");
+
+  async function load() {
+    if (!id) {
+      content.innerHTML = `<div class="error">Link inválido — nenhum comprovante informado.</div>`;
+      return;
+    }
+    try {
+      const doc = await db.collection("assinaturas").doc(id).get();
+      if (!doc.exists) {
+        content.innerHTML = `<div class="error">Comprovante não encontrado. O código pode estar incorreto.</div>`;
+        return;
+      }
+      const a = doc.data();
+      const dataHora = a.timestamp && a.timestamp.toDate ? a.timestamp.toDate().toLocaleString("pt-BR") : "—";
+
+      content.innerHTML = `
+        <div class="doc">
+          <div class="ok-badge">✓ Assinatura eletrônica válida e registrada</div>
+          <div class="row"><span>Assinado por</span><b>${escapeHtml(a.nomeAssinante)}</b></div>
+          <div class="row"><span>CPF</span><b>${formatCpfMasked(a.cpf)}</b></div>
+          <div class="row"><span>Data e hora</span><b>${dataHora}</b></div>
+          <div class="row"><span>Endereço IP</span><b>${escapeHtml(a.ip || "não capturado")}</b></div>
+          <div class="row"><span>Navegador</span><b style="font-size:11.5px">${escapeHtml((a.userAgent || "—").slice(0, 60))}</b></div>
+          <div class="row"><span>Hash do documento (SHA-256)</span><b style="font-family:monospace;font-size:11.5px">${escapeHtml(a.hashDocumento || "—")}</b></div>
+          <div class="row"><span>Código do comprovante</span><b style="font-family:monospace;font-size:11.5px">${escapeHtml(id)}</b></div>
+          ${a.assinaturaImg ? `<div class="sig-img"><img src="${a.assinaturaImg}" alt="Assinatura"></div>` : ""}
+          <p class="legal-note">
+            Este comprovante confirma que o documento associado ao hash acima foi assinado eletronicamente
+            pela pessoa identificada, na data e hora informadas. O hash SHA-256 garante que qualquer alteração
+            no texto do contrato original invalidaria essa correspondência — funcionando como prova de
+            integridade do documento assinado.
+          </p>
+        </div>`;
+    } catch (err) {
+      console.error(err);
+      let msg = "Não foi possível verificar este comprovante. Tente novamente em instantes.";
+      if (err && err.code === "permission-denied") {
+        msg = "As regras de segurança do Firestore ainda não liberam a verificação pública. Publique o arquivo firestore.rules deste projeto.";
+      }
+      content.innerHTML = `<div class="error">${msg}</div>`;
+    }
+  }
+
+  load();
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() {
+      return request.auth != null;
+    }
+    // Usuário "ativo": logado E (ainda não tem perfil criado — primeiro
+    // acesso — OU tem perfil e não foi marcado como inativo em
+    // Configurações > Usuários). Assim dá pra desativar o acesso de
+    // alguém sem precisar apagar a conta.
+    function meuPerfilExiste() {
+      return exists(/databases/$(database)/documents/usuarios/$(request.auth.uid));
+    }
+    function meuPerfil() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
+    }
+    function ativo() {
+      return logado() && (!meuPerfilExiste() || meuPerfil().ativo != false);
+    }
+    function souAdmin() {
+      return ativo() && meuPerfilExiste() && meuPerfil().role == "admin";
+    }
+
+    match /usuarios/{userId} {
+      allow read: if logado();
+      // Cada um pode criar o próprio perfil (primeiro acesso). Além disso,
+      // um admin pode criar o perfil de OUTRA pessoa — é o que acontece em
+      // Configurações > Usuários > "Novo usuário": a conta de autenticação
+      // é criada num app Firebase secundário (pra não deslogar quem está
+      // criando), mas o documento em "usuarios" é gravado pela sessão do
+      // admin logado normalmente, então request.auth.uid é o UID do ADMIN,
+      // não o do novo usuário — sem essa segunda condição, a criação de
+      // usuário pelo admin sempre falhava com "permission-denied".
+      allow create: if logado() && (request.auth.uid == userId || souAdmin());
+      // Cada um pode editar o próprio perfil (nome etc.), mas só o admin
+      // pode mudar permissão (role) ou ativar/desativar alguém — evita que
+      // um usuário comum se promova sozinho a admin.
+      allow update: if souAdmin() || (
+        logado() && request.auth.uid == userId &&
+        request.resource.data.role == resource.data.role &&
+        request.resource.data.ativo == resource.data.ativo
+      );
+      allow delete: if souAdmin();
+    }
+
+    match /transacoes/{docId} {
+      allow read: if ativo();
+      allow write: if souAdmin();
+    }
+
+    match /recorrencias/{docId} {
+      allow read: if ativo();
+      allow write: if souAdmin();
+    }
+
+    // Contratos: uso normal é só para quem está logado.
+    // A ÚNICA exceção é a página pública de assinatura (assinatura.html), que:
+    //   - precisa LER o contrato pelo ID pra mostrar o texto pro cliente assinar (get, não list)
+    //   - precisa ATUALIZAR só os campos de status da assinatura, e só na transição
+    //     "pendente" -> "ativo" (não deixa reescrever valor, cliente, etc.)
+    match /contratos/{docId} {
+      allow get: if true;
+      allow list: if ativo();
+      allow create, delete: if souAdmin();
+      allow update: if souAdmin() || (
+        resource.data.statusContrato == "pendente" &&
+        request.resource.data.statusContrato == "ativo" &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["statusContrato", "assinadoEm", "assinaturaId", "dataAssinatura"])
+      );
+    }
+
+    // Registro imutável de cada assinatura eletrônica (audit trail).
+    // Serve tanto para Contratos quanto para Propostas — o documento tem
+    // "contratoId" OU "propostaId" (nunca precisa dos dois). Qualquer
+    // pessoa com o link pode CRIAR (é o próprio ato de assinar), mas
+    // ninguém pode alterar ou apagar depois — isso garante a validade
+    // como prova de assinatura (não dá pra "editar a assinatura depois").
+    match /assinaturas/{docId} {
+      allow get: if true;
+      allow list: if souAdmin();
+      allow create: if request.resource.data.keys().hasAll(["nomeAssinante", "cpf", "hashDocumento", "timestamp"])
+        && request.resource.data.keys().hasAny(["contratoId", "propostaId"]);
+      allow update, delete: if false;
+    }
+
+    match /clientes/{docId} {
+      allow read: if ativo();
+      allow write: if souAdmin();
+    }
+
+    match /sistemas/{docId} {
+      allow read: if ativo();
+      allow write: if souAdmin();
+    }
+
+    match /dominios/{docId} {
+      allow read: if ativo();
+      allow write: if souAdmin();
+    }
+
+    match /cobrancas/{docId} {
+      allow read: if ativo();
+      allow write: if souAdmin();
+    }
+
+    match /chamados/{docId} {
+      allow read: if ativo();
+      allow write: if ativo();
+    }
+
+    // Horas trabalhadas por cliente/projeto — usado no cálculo de
+    // rentabilidade dentro do Financeiro (mesmo padrão de permissão
+    // de transacoes/recorrencias: todo mundo ativo lê, só admin edita).
+    match /horas/{docId} {
+      allow read: if ativo();
+      allow write: if souAdmin();
+    }
+
+    match /tarefas/{docId} {
+      allow read: if ativo();
+      allow write: if ativo();
+    }
+
+    match /leads/{docId} {
+      allow read: if ativo();
+      allow write: if ativo();
+    }
+
+    match /config/{docId} {
+      allow read: if ativo();
+      allow write: if souAdmin();
+    }
+
+    // Propostas: leitura pública (o cliente abre pelo link, sem login),
+    // e agora também PODE assinar/aceitar publicamente (o mesmo padrão do
+    // contrato): só é permitido virar "aceita" preenchendo os campos de
+    // assinatura, e só se ainda não estava assinada — não dá pra "reescrever"
+    // uma proposta já aceita por esse caminho público.
+    // >>> Se o link de proposta estava dando "não foi possível carregar",
+    // era porque essas regras (ou uma versão sem esse bloco) não estavam
+    // publicadas no console. Publique este arquivo inteiro em
+    // Firestore Database → Regras → colar → Publicar.
+    match /propostas/{docId} {
+      allow get: if true;
+      allow list: if ativo();
+      allow create, delete: if souAdmin();
+      allow update: if souAdmin() || (
+        resource.data.status != "aceita" &&
+        request.resource.data.status == "aceita" &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["status", "assinadoEm", "assinaturaId", "dataAssinatura", "assinanteNome"])
+      );
+    }
+
+    match /timesheet/{docId} {
+      allow read: if ativo();
+      allow write: if ativo();
+    }
+
+    match /milestones/{docId} {
+      allow read: if ativo();
+      allow write: if souAdmin();
+    }
+
+    match /templates/{docId} {
+      allow read: if ativo();
+      allow write: if souAdmin();
+    }
+
+    match /dashboard_configs/{userId} {
+      allow read: if logado() && request.auth.uid == userId;
+      allow write: if logado() && request.auth.uid == userId;
+    }
+
+    match /github_config/{docId} {
+      allow read: if ativo();
+      allow write: if souAdmin();
+    }
+
+    match /automacoes_log/{docId} {
+      allow read: if ativo();
+      allow write: if souAdmin();
+    }
+
+    match /notificacoes/{docId} {
+      allow read: if ativo();
+      allow write: if true; // criar notificação pública (assinatura)
+    }
+  }
+}

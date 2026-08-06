@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BASE GG — Painel</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen"><div class="spinner"></div></div>
+
+<div class="app-shell" id="appShell" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="mark">GG</div>
+      <div>
+        <div class="name">BASE GG</div>
+        <div class="tag">GG TECH · PAINEL CENTRAL</div>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Visão geral</div>
+    <a class="nav-item active" data-section="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      Dashboard
+    </a>
+
+    <div class="nav-group-label">Comercial</div>
+    <a class="nav-item" data-section="leads">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18.7 8 13 13.7l-4-4L3 16.3"/></svg>
+      Leads
+    </a>
+    <a class="nav-item" data-section="propostas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><rect x="8" y="1" width="8" height="6" rx="1.5"/><path d="M8 12h8M8 16h5"/></svg>
+      Propostas
+    </a>
+
+    <div class="nav-group-label">Gestão</div>
+    <a class="nav-item" data-section="financeiro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Financeiro
+    </a>
+    <a class="nav-item" data-section="contratos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6M9 9h1"/></svg>
+      Contratos
+    </a>
+    <a class="nav-item" data-section="clientes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Clientes
+    </a>
+    <a class="nav-item" data-section="cobrancas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>
+      Cobranças
+    </a>
+    <a class="nav-item" data-section="chamados">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg>
+      Chamados
+    </a>
+    <a class="nav-item" data-section="tarefas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg>
+      Tarefas
+    </a>
+
+    <div class="nav-group-label">Infraestrutura</div>
+    <a class="nav-item" data-section="sistemas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      Sistemas
+    </a>
+    <a class="nav-item" data-section="dominios">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      Domínios &amp; Hosting
+    </a>
+
+    <div class="nav-group-label">Equipe &amp; Planejamento</div>
+    <a class="nav-item" data-section="timesheet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Timesheet
+    </a>
+
+    <a class="nav-item" data-section="milestones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Planejamento
+    </a>
+
+    <a class="nav-item" data-section="templates">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 15h6"/></svg>
+      Templates
+    </a>
+
+    <a class="nav-item" data-section="github">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.375 3.375 0 0 0-.975-2.645A3.375 3.375 0 0 1 21 12c-3.33 0-6-2.239-6-5c0-1.23.456-2.371 1.208-3.221A3.375 3.375 0 0 0 12 5c-4.418 0-8 3.134-8 7"/></svg>
+      GitHub
+    </a>
+
+    <div class="nav-group-label">Sistema</div>
+    <a class="nav-item" data-section="configuracoes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      Configurações
+    </a>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="avatar" id="userAvatar">?</div>
+        <div class="info">
+          <div class="u-name" id="userName">Carregando...</div>
+          <div class="u-role" id="userRole">—</div>
+        </div>
+      </div>
+      <a class="nav-item" id="logoutBtn" style="margin-top:6px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+        Sair
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <button class="mobile-nav-toggle" id="mobileNavToggle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <div>
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+        <p class="page-sub" id="pageSub">Visão geral do negócio em tempo real</p>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center" id="topbarActions">
+        <button class="icon-btn" id="notifBell" style="width:38px;height:38px;position:relative" title="Centro de Alertas" onclick="CentroAlertas.abrir()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="alertasBadge" style="display:none;position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px;"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="section active" id="sec-dashboard">
+      <div class="toolbar" style="margin-bottom:2px">
+        <div class="spacer"></div>
+        <button class="btn btn-ghost btn-sm" id="btnPersonalizarDashboard">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          Personalizar dashboard
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btnGerarRelatorio">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+          Relatório mensal
+        </button>
+      </div>
+      <div id="dashWidgetsRoot"></div>
+    </section>
+
+    <!-- ================= FINANCEIRO ================= -->
+    <section class="section" id="sec-financeiro">
+      <div class="toolbar" style="margin-bottom:2px">
+        <div class="field" style="margin-bottom:0;min-width:200px">
+          <label class="field-label">Mês</label>
+          <select class="input" id="finFilterMes"></select>
+        </div>
+        <div class="spacer"></div>
+      </div>
+      <div class="kpi-grid" id="finKpis"></div>
+      <div class="glass card">
+        <div class="card-head"><h3 class="card-title">Fluxo mensal</h3></div>
+        <div class="chart-box"><canvas id="chartFinanceiroFull"></canvas></div>
+      </div>
+
+      <div class="glass card">
+        <div class="card-head">
+          <h3 class="card-title">Rentabilidade por Cliente/Projeto</h3>
+          <button class="btn btn-ghost btn-sm" id="btnExportarRentabilidadeCsv">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Exportar CSV
+          </button>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-1);margin:-6px 0 14px">Receita menos despesas diretas e custo de horas, por cliente, no mês selecionado acima. Vincule um cliente ao lançar receitas/despesas e registre as horas trabalhadas para aparecer aqui.</p>
+        <div class="table-wrap"><table class="data-table" id="finRentTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="glass card">
+        <div class="card-head">
+          <h3 class="card-title">Horas trabalhadas por cliente/projeto</h3>
+          <button class="btn btn-ghost btn-sm" id="btnNovaHora">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Lançar horas
+          </button>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-1);margin:-6px 0 14px">Registre quanto tempo (e a que custo/hora) foi gasto em cada cliente — entra no cálculo de rentabilidade acima.</p>
+        <div class="table-wrap"><table class="data-table" id="horasTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="glass card">
+        <div class="card-head"><h3 class="card-title">Cobranças recorrentes (aba Cobranças)</h3></div>
+        <p style="font-size:12.5px;color:var(--text-1);margin:-6px 0 14px">Mensalidades e contratos de recorrência lançados em "Cobranças" — já classificados como pago, atrasado ou dentro do prazo.</p>
+        <div id="finCobrancasRecorrentes"></div>
+      </div>
+
+      <div class="glass card">
+        <div class="card-head">
+          <h3 class="card-title">Lançamentos recorrentes</h3>
+          <button class="btn btn-ghost btn-sm" id="btnNovaRecorrencia">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Nova recorrência
+          </button>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-1);margin:-6px 0 14px">Itens ativos geram o lançamento do mês automaticamente ao abrir o painel (mensalidades, hospedagens, assinaturas...).</p>
+        <div class="table-wrap"><table class="data-table" id="recTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="glass card">
+        <div class="toolbar">
+          <input class="input" id="finSearch" placeholder="Buscar lançamento...">
+          <select class="input" id="finFilterTipo" style="max-width:160px">
+            <option value="">Todos os tipos</option>
+            <option value="receita">Receitas</option>
+            <option value="despesa">Despesas</option>
+          </select>
+          <div class="spacer"></div>
+          <button class="btn btn-ghost" id="btnExportarCsv">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Exportar CSV
+          </button>
+          <button class="btn btn-primary" id="btnNovaTransacao">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Novo lançamento
+          </button>
+        </div>
+        <div class="table-wrap"><table class="data-table" id="finTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTRATOS ================= -->
+    <section class="section" id="sec-contratos">
+      <div class="glass card">
+        <div class="toolbar">
+          <input class="input" id="ctSearch" placeholder="Buscar contrato ou cliente...">
+          <select class="input" id="ctFilterStatus" style="max-width:180px">
+            <option value="">Todos os status</option>
+            <option value="ativo">Ativo</option>
+            <option value="pendente">Pendente assinatura</option>
+            <option value="encerrado">Encerrado</option>
+          </select>
+          <div class="spacer"></div>
+          <button class="btn btn-ghost" id="btnExportarContratosCsv">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Exportar CSV
+          </button>
+          <button class="btn btn-primary" id="btnNovoContrato">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Novo contrato
+          </button>
+        </div>
+        <div class="table-wrap"><table class="data-table" id="ctTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ================= CLIENTES ================= -->
+    <section class="section" id="sec-clientes">
+      <div class="glass card">
+        <div class="toolbar">
+          <input class="input" id="clSearch" placeholder="Buscar cliente...">
+          <div class="spacer"></div>
+          <button class="btn btn-ghost" id="btnExportarClientesCsv">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Exportar CSV
+          </button>
+          <button class="btn btn-primary" id="btnNovoCliente">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Novo cliente
+          </button>
+        </div>
+        <div class="table-wrap"><table class="data-table" id="clTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ================= COBRANÇAS (migrado do CRM antigo) ================= -->
+    <section class="section" id="sec-cobrancas">
+      <div class="kpi-grid" id="cbKpis" style="grid-template-columns:repeat(2,1fr)"></div>
+      <div class="glass card">
+        <div class="toolbar">
+          <input class="input" id="cbSearch" placeholder="Buscar cobrança...">
+          <select class="input" id="cbFilterStatus" style="max-width:180px">
+            <option value="">Todos os status</option>
+            <option value="Pendente">Pendente</option>
+            <option value="Pago">Pago</option>
+            <option value="Atrasado">Atrasado</option>
+          </select>
+          <div class="spacer"></div>
+          <button class="btn btn-ghost" id="btnExportarCobrancasCsv">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Exportar CSV
+          </button>
+          <button class="btn btn-primary" id="btnNovaCobranca">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Nova cobrança
+          </button>
+        </div>
+        <div class="table-wrap"><table class="data-table" id="cbTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ================= CHAMADOS (migrado do CRM antigo) ================= -->
+    <section class="section" id="sec-chamados">
+      <div class="glass card">
+        <div class="toolbar">
+          <input class="input" id="chSearch" placeholder="Buscar chamado...">
+          <select class="input" id="chFilterStatus" style="max-width:180px">
+            <option value="">Todos os status</option>
+            <option value="Aberto">Aberto</option>
+            <option value="Em andamento">Em andamento</option>
+            <option value="Resolvido">Resolvido</option>
+          </select>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" id="btnNovoChamado">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Novo chamado
+          </button>
+        </div>
+        <div class="table-wrap"><table class="data-table" id="chTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ================= TAREFAS / KANBAN ================= -->
+    <section class="section" id="sec-tarefas">
+      <div class="toolbar">
+        <div class="spacer"></div>
+        <button class="btn btn-primary" id="btnNovaTarefa">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Nova tarefa
+        </button>
+      </div>
+      <div class="kanban-board">
+        <div class="glass kanban-col" data-coluna="todo">
+          <div class="kanban-col-head"><span class="kanban-col-title">A fazer</span><span class="badge badge-gray" id="countTodo">0</span></div>
+          <div class="kanban-list" id="listTodo"></div>
+        </div>
+        <div class="glass kanban-col" data-coluna="doing">
+          <div class="kanban-col-head"><span class="kanban-col-title">Em andamento</span><span class="badge badge-blue" id="countDoing">0</span></div>
+          <div class="kanban-list" id="listDoing"></div>
+        </div>
+        <div class="glass kanban-col" data-coluna="done">
+          <div class="kanban-col-head"><span class="kanban-col-title">Concluído</span><span class="badge badge-green" id="countDone">0</span></div>
+          <div class="kanban-list" id="listDone"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SISTEMAS ================= -->
+    <section class="section" id="sec-sistemas">
+      <div class="glass card">
+        <div class="toolbar">
+          <input class="input" id="sisSearch" placeholder="Buscar sistema...">
+          <select class="input" id="sisFilterStatus" style="max-width:180px">
+            <option value="">Todos os status</option>
+            <option value="ativo">Ativo</option>
+            <option value="manutencao">Em manutenção</option>
+            <option value="descontinuado">Descontinuado</option>
+          </select>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" id="btnNovoSistema">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Novo sistema
+          </button>
+        </div>
+        <div class="tile-grid" id="sisGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= DOMÍNIOS ================= -->
+    <section class="section" id="sec-dominios">
+      <div class="glass card">
+        <div class="toolbar">
+          <input class="input" id="domSearch" placeholder="Buscar domínio...">
+          <div class="spacer"></div>
+          <button class="btn btn-primary" id="btnNovoDominio">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Novo domínio
+          </button>
+        </div>
+        <div class="table-wrap"><table class="data-table" id="domTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ================= LEADS ================= -->
+    <section class="section" id="sec-leads">
+      <div class="toolbar">
+        <div class="spacer"></div>
+        <button class="btn btn-primary" id="btnNovoLead">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Novo lead
+        </button>
+      </div>
+      <div class="kanban-board" style="grid-template-columns:repeat(5,1fr)">
+        <div class="glass kanban-col" data-coluna="contato">
+          <div class="kanban-col-head"><span class="kanban-col-title">Contato</span><span class="badge badge-gray" id="countContato">0</span></div>
+          <div class="kanban-list" id="listContato"></div>
+        </div>
+        <div class="glass kanban-col" data-coluna="proposta">
+          <div class="kanban-col-head"><span class="kanban-col-title">Proposta enviada</span><span class="badge badge-blue" id="countProposta">0</span></div>
+          <div class="kanban-list" id="listProposta"></div>
+        </div>
+        <div class="glass kanban-col" data-coluna="negociacao">
+          <div class="kanban-col-head"><span class="kanban-col-title">Negociação</span><span class="badge badge-amber" id="countNegociacao">0</span></div>
+          <div class="kanban-list" id="listNegociacao"></div>
+        </div>
+        <div class="glass kanban-col" data-coluna="fechado">
+          <div class="kanban-col-head"><span class="kanban-col-title">Fechado</span><span class="badge badge-green" id="countFechado">0</span></div>
+          <div class="kanban-list" id="listFechado"></div>
+        </div>
+        <div class="glass kanban-col" data-coluna="perdido">
+          <div class="kanban-col-head"><span class="kanban-col-title">Perdido</span><span class="badge badge-red" id="countPerdido">0</span></div>
+          <div class="kanban-list" id="listPerdido"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROPOSTAS ================= -->
+    <section class="section" id="sec-propostas">
+      <div class="glass card">
+        <div class="toolbar">
+          <input class="input" id="prSearch" placeholder="Buscar proposta...">
+          <div class="spacer"></div>
+          <button class="btn btn-ghost" id="btnCalculadoraProposta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+            Calculadora
+          </button>
+          <button class="btn btn-primary" id="btnNovaProposta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Nova proposta
+          </button>
+        </div>
+        <div class="table-wrap"><table class="data-table" id="prTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ================= CONFIGURAÇÕES ================= -->
+    <!-- ================= TIMESHEET ================= -->
+    <section class="section" id="sec-timesheet">
+      <div class="glass card">
+        <div class="card-head">
+          <h3 class="card-title">Cronômetro</h3>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center;margin-bottom:20px">
+          <div style="text-align:center">
+            <div id="tsCronometro" style="font-size:32px;font-weight:700;font-family:monospace">00:00:00</div>
+          </div>
+          <div style="flex:1">
+            <div class="field" style="margin-bottom:8px">
+              <label class="field-label">Tarefa</label>
+              <select class="input" id="tsSelTarefa"></select>
+            </div>
+            <div class="field">
+              <label class="field-label">Cliente/Projeto</label>
+              <select class="input" id="tsSelCliente"></select>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button class="btn btn-primary" id="btnIniciarCronometro" style="padding:10px 16px">Iniciar</button>
+            <button class="btn btn-ghost" id="btnPararCronometro" style="padding:10px 16px;opacity:.5" disabled>Parar</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Descrição (opcional)</label>
+          <input class="input" id="tsDescricao" placeholder="Ex: Desenvolvimento de feature X">
+        </div>
+        <button class="btn btn-primary" id="btnSalvarTimesheet">Lançar horas</button>
+      </div>
+
+      <div class="glass card">
+        <div class="card-head"><h3 class="card-title">Horas lançadas hoje</h3></div>
+        <div id="tsTimesheetList"></div>
+      </div>
+    </section>
+
+    <!-- ================= MILESTONES ================= -->
+    <section class="section" id="sec-milestones">
+      <div class="glass card">
+        <div class="toolbar">
+          <select class="input" id="msFilterSistema" style="max-width:200px">
+            <option value="">Todos os projetos</option>
+          </select>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" id="btnNovoMilestone">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Novo projeto
+          </button>
+        </div>
+        <div id="msMilestonesContainer"></div>
+      </div>
+    </section>
+
+    <!-- ================= TEMPLATES ================= -->
+    <section class="section" id="sec-templates">
+      <div class="glass card">
+        <div class="toolbar">
+          <div class="spacer"></div>
+          <button class="btn btn-primary" id="btnNovoTemplate">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Novo template
+          </button>
+        </div>
+        <div id="tplListContainer"></div>
+      </div>
+    </section>
+
+    <!-- ================= GITHUB ================= -->
+    <section class="section" id="sec-github">
+      <div class="glass card">
+        <div class="card-head">
+          <h3 class="card-title">GitHub Status</h3>
+          <button class="icon-btn" onclick="GitHubModule.openConfigModal()" title="Configurar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m5.08 0l4.24-4.24M1 12h6m6 0h6M4.22 19.78l4.24-4.24m5.08 0l4.24 4.24"/></svg>
+          </button>
+        </div>
+        <div id="githubStatusContainer"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONFIGURAÇÕES ================= -->
+    <section class="section" id="sec-configuracoes">
+      <div class="glass card">
+        <div class="card-head"><h3 class="card-title">Meta de faturamento mensal</h3></div>
+        <div class="two-col" style="align-items:flex-end">
+          <div class="field" style="margin-bottom:0">
+            <label class="field-label">Valor da meta (R$/mês)</label>
+            <input class="input" id="cfgMeta" type="number" step="0.01" min="0" placeholder="Ex: 15000">
+          </div>
+          <button class="btn btn-primary" id="btnSalvarMeta" style="height:44px">Salvar meta</button>
+        </div>
+      </div>
+      <div class="glass card">
+        <div class="card-head"><h3 class="card-title">Preços base (templates de proposta e calculadora)</h3></div>
+        <p style="font-size:13px;color:var(--text-1);margin-bottom:14px">Esses valores alimentam a calculadora rápida de propostas e servem de referência — ajuste conforme sua tabela atual.</p>
+        <div class="two-col">
+          <div class="field"><label class="field-label">Site institucional (base, até 3 páginas)</label><input class="input" id="cfgPrecoPaginaBase" type="number" step="0.01" min="0"></div>
+          <div class="field"><label class="field-label">Por página extra</label><input class="input" id="cfgPrecoPaginaExtra" type="number" step="0.01" min="0"></div>
+        </div>
+        <div class="two-col">
+          <div class="field"><label class="field-label">E-commerce / loja virtual</label><input class="input" id="cfgPrecoEcommerce" type="number" step="0.01" min="0"></div>
+          <div class="field"><label class="field-label">SEO avançado</label><input class="input" id="cfgPrecoSeo" type="number" step="0.01" min="0"></div>
+        </div>
+        <div class="two-col">
+          <div class="field"><label class="field-label">Manutenção mensal</label><input class="input" id="cfgPrecoManutencao" type="number" step="0.01" min="0"></div>
+          <div class="field"><label class="field-label">Domínio + hospedagem (1º ano)</label><input class="input" id="cfgPrecoDominio" type="number" step="0.01" min="0"></div>
+        </div>
+        <div class="field" style="max-width:260px">
+          <label class="field-label">Taxa de urgência (%)</label>
+          <input class="input" id="cfgPrecoUrgencia" type="number" step="1" min="0">
+        </div>
+        <button class="btn btn-primary" id="btnSalvarPrecos">Salvar preços</button>
+      </div>
+      <div class="glass card">
+        <div class="card-head"><h3 class="card-title">Backup dos dados</h3></div>
+        <p style="font-size:13px;color:var(--text-1);margin-bottom:14px">Baixa um arquivo .json com todos os dados do sistema (financeiro, contratos, clientes, leads, propostas, cobranças, chamados, tarefas, sistemas e domínios) para guardar como cópia de segurança.</p>
+        <button class="btn btn-primary" id="btnBackup">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Baixar backup completo (.json)
+        </button>
+      </div>
+      <div class="glass card">
+        <div class="card-head"><h3 class="card-title">Sobre o BASE GG</h3></div>
+        <p style="font-size:13px;color:var(--text-1);line-height:1.6">Painel central da GG Tech — v2.0. Feito com Firebase + GitHub Pages, sem servidor próprio. Usuário atual: <b id="cfgUserInfo">—</b></p>
+      </div>
+
+      <div class="glass card">
+        <div class="card-head"><h3 class="card-title">Minha senha</h3></div>
+        <p style="font-size:13px;color:var(--text-1);margin-bottom:14px">Para trocar sua senha, confirme a senha atual.</p>
+        <div class="two-col">
+          <div class="field"><label class="field-label">Senha atual</label><input class="input" id="cfgSenhaAtual" type="password" autocomplete="current-password"></div>
+          <div class="field"><label class="field-label">Nova senha (mín. 6 caracteres)</label><input class="input" id="cfgSenhaNova" type="password" autocomplete="new-password"></div>
+        </div>
+        <button class="btn btn-primary" id="btnTrocarSenha">Salvar nova senha</button>
+      </div>
+
+      <div class="glass card admin-only">
+        <div class="card-head">
+          <h3 class="card-title">Usuários e permissões</h3>
+          <button class="btn btn-primary btn-sm" id="btnNovoUsuario">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Novo usuário
+          </button>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-1);margin:-6px 0 14px">Crie acessos para sua equipe, defina quem é administrador e desative acesso de quem sair — sem precisar apagar a conta.</p>
+        <div class="table-wrap"><table class="data-table" id="cfgUsuariosTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ============ MODAIS ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="glass modal" id="modalContent"></div>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/financeiro.js"></script>
+<script src="js/contratos.js"></script>
+<script src="js/clientes.js"></script>
+<script src="js/tarefas.js"></script>
+<script src="js/sistemas.js"></script>
+<script src="js/dominios.js"></script>
+<script src="js/leads.js"></script>
+<script src="js/propostas.js"></script>
+<script src="js/cobrancas.js"></script>
+<script src="js/chamados.js"></script>
+<script src="js/centro-alertas.js"></script>
+<script src="js/automacoes.js"></script>
+<script src="js/timesheet.js"></script>
+<script src="js/milestones.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/dashboards-config.js"></script>
+<script src="js/github-integration.js"></script>
+<script src="js/configuracoes.js"></script>
+</body>
+</html>
